@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amadou</title>
+<script src="js/juanStory.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/areva.js"></script>
+<script src="js/ale.js"></script>
+<script src="js/sandra.js"></script>
+<script src="js/cla.js"></script>
+<style>
+
+.chat-option{
+    align-self:flex-end;
+    max-width:75%;
+    padding:10px 15px;
+    border-radius:15px;
+    background:#1f1f1f;
+    border:1px solid rgba(255,255,255,0.1);
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+    margin-top:5px;
+    text-align:left;
+}
+
+.chat-option:hover{
+    background:#2a2a2a;
+    transform:scale(1.02);
+}
+
+html, body{
+    overflow-x:hidden;
+}
+
+.messages-list{
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+/* =========================
+   BASE
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    height:100vh;
+    overflow:hidden;
+    
+
+}
+
+ 
+
+/* Contenedor general */
+.app{
+    position:relative;
+    width:100%;
+    height:calc(100vh - 75px);
+}
+
+/* Ocultar */
+.hidden{
+    display:none !important;
+}
+
+/* ================= HEADER ================= */
+.top-title{
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+/* ================= MAIN & SECTIONS ================= */
+
+.main, .section{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    width:340px;
+    height:520px;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    top: -50px;
+    background:#222;
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+    transition:0.3s;
+    
+}
+
+.card.match-border{
+    border:4px solid red;
+}
+
+/* =========================
+   SPECIAL PROFILE EFFECT
+========================= */
+
+.card.special-border{
+    border:4px solid gold;
+    animation: glowGold 1.5s infinite alternate;
+}
+
+@keyframes glowGold{
+    from{
+        box-shadow:0 0 10px gold;
+    }
+    to{
+        box-shadow:0 0 25px gold;
+    }
+}
+
+.card.super-border{
+    border:4px solid gold;
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card-info{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    text-shadow:0 0 10px black;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actions{
+    position:absolute;
+    top: 522px;
+    bottom:100px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+.action-btn{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    border:none;
+    font-size:26px;
+    cursor:pointer;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+    color:white;
+    transition:0.3s;
+}
+
+.action-btn:hover{
+    transform:scale(1.15);
+}
+
+/* ================= HEART ANIMATION ================= */
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:30px;
+    animation: floatUp 2s forwards;
+}
+
+@keyframes floatUp{
+    0%{opacity:1; transform:translateY(0);}
+    100%{opacity:0; transform:translateY(-200px);}
+}
+
+/* ================= PROFILE SECTION ================= */
+
+#profileSection{
+    overflow:hidden;
+    position:relative;
+}
+
+/* Fondo borroso */
+#profileSection::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1520975698519-59a2a1c7e0a3?q=80&w=1974&auto=format&fit=crop') center/cover;
+    filter:blur(15px);
+    transform:scale(1.2);
+    z-index:-1;
+}
+
+.profile-card{
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:25px;
+    width:350px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+    align-items:center;
+}
+
+.profile-card input{
+    padding:12px 15px;
+    border-radius:30px;
+    border:2px solid transparent;
+    outline:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:14px;
+    width:100%;
+    transition:0.3s;
+}
+
+.profile-card input:hover,
+.profile-card input:focus{
+    border:2px solid white;
+    box-shadow:0 0 10px rgba(255,255,255,0.6),
+               0 0 20px rgba(255,255,255,0.4);
+}
+
+.profile-card button{
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    background:white;
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+    width:100%;
+}
+
+.profile-card button:hover{
+    transform:scale(1.05);
+}
+
+/* Vista perfil creado */
+.user-view img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+/* ================= BOTTOM NAV ================= */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:75px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.nav-icon{
+    font-size:20px;
+    margin-bottom:4px;
+}
+/* =========================
+   SUPER VIP LEGENDARIO FINAL
+========================= */
+
+.card.super-border{
+    position:relative;
+    border:6px solid white;
+    border-radius:25px;
+    box-shadow:
+        0 0 25px white,
+        0 0 50px #800020,
+        0 0 80px #800020;
+    overflow:visible;
+}
+
+/* Marco animado tipo barbería brillante */
+.card.super-border::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border-radius:25px;
+    pointer-events:none;
+
+    background:
+        linear-gradient(90deg, transparent, #800020, white, #800020, transparent) top,
+        linear-gradient(180deg, transparent, #800020, white, #800020, transparent) right,
+        linear-gradient(270deg, transparent, #800020, white, #800020, transparent) bottom,
+        linear-gradient(0deg, transparent, #800020, white, #800020, transparent) left;
+
+    background-size:400% 8px, 8px 400%, 400% 8px, 8px 400%;
+    background-repeat:no-repeat;
+
+    animation: moveBorder 2s linear infinite;
+}
+
+/* Movimiento continuo */
+@keyframes moveBorder{
+    0%{
+        background-position:
+        -400% 0,
+        100% -400%,
+        400% 100%,
+        0 400%;
+    }
+    100%{
+        background-position:
+        400% 0,
+        100% 400%,
+        -400% 100%,
+        0 -400%;
+    }
+}
+
+/* =========================
+   TEXTO LEGENDARIO (EL QUE TE GUSTA)
+========================= */
+
+.legend-label{
+    position:absolute;
+    top:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:6px 18px;
+    font-weight:bold;
+    border-radius:20px;
+    font-size:14px;
+    letter-spacing:3px;
+    background:linear-gradient(90deg, white, #800020);
+    color:white;
+    box-shadow:
+        0 0 10px white,
+        0 0 25px #800020;
+    animation: legendBlink 1s infinite alternate;
+}
+
+@keyframes legendBlink{
+    from{
+        opacity:0.8;
+        box-shadow:
+            0 0 10px white,
+            0 0 25px #800020;
+    }
+    to{
+        opacity:1;
+        box-shadow:
+            0 0 25px white,
+            0 0 45px #800020;
+    }
+}
+
+
+/* =========================
+   MENSAJES INTERFAZ NUEVA
+========================= */
+
+.messages-container{
+    width:100%;
+    height:100%;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+}
+
+.messages-title{
+    font-size:22px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.messages-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    overflow-y:auto;
+}
+
+/* Cada conversación */
+.message-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:12px 15px;
+    border-radius:18px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.08);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.message-item:hover{
+    background: rgba(255,255,255,0.15);
+    transform:scale(1.02);
+}
+
+/* Imagen */
+.message-item img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* Nombre */
+.message-name{
+    font-size:16px;
+    font-weight:500;
+}
+
+/* =========================
+   CHAT INDIVIDUAL
+========================= */
+
+.chat-container{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    background:#111;
+}
+
+.chat-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.08);
+}
+
+.chat-header img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.chat-header span{
+    font-weight:bold;
+    font-size:16px;
+}
+
+.back-btn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.chat-messages{
+    flex:1;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    overflow-y:auto;
+}
+
+/* Mensaje recibido */
+.chat-bubble{
+    max-width:70%;
+    padding:10px 15px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.1);
+    align-self:flex-start;
+}
+
+/* =========================
+   VIP CHAT STYLES
+========================= */
+
+.message-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:12px;
+    border-radius:15px;
+    margin:8px;
+    cursor:pointer;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    transition:0.3s;
+}
+
+.message-item img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.message-item:hover{
+    background: rgba(255,255,255,0.1);
+}
+
+/* VIP dorado */
+.vip-chat{
+    border:2px solid gold;
+    box-shadow:0 0 10px gold;
+}
+
+/* SUPER VIP blanco + dorado */
+.supervip-chat{
+    border:2px solid white;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px gold;
+}
+
+/* =========================
+   MODAL FORZADO
+========================= */
+
+.force-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.force-box{
+    background:#111;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:320px;
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.2),
+        0 0 50px rgba(128,0,32,0.4);
+}
+
+.force-box h2{
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.force-box button{
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.force-box button:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+<body>
+
+
+    
+<!-- MODAL OBLIGATORIO -->
+<div id="forceModal" class="force-modal hidden">
+    <div class="force-box">
+        <h2 id="forceMessage">Necesitas crear una cuenta</h2>
+        <button onclick="goToProfile()">Crear Cuenta</button>
+    </div>
+</div>
+
+<div class="top-title">amadou</div>
+
+<div class="app">
+
+<!-- MAIN -->
+<div class="main" id="mainArea">
+
+    <div class="card" id="card">
+        <img id="profileImage">
+        <div class="card-info">
+            <h2 id="profileName"></h2>
+            <p id="profileAge"></p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="action-btn" onclick="handleAction('dislike')">❌</button>
+        <button class="action-btn" onclick="handleAction('super')">⭐</button>
+        <button class="action-btn" onclick="handleAction('like')">❤️</button>
+    </div>
+
+</div>
+
+
+
+<!-- MATCHES -->
+<div class="section hidden" id="matchesSection">
+    <h2>Emparejas</h2>
+    <div id="matchesList"></div>
+</div>
+
+<!-- MENSAJES -->
+<div class="section hidden" id="messagesSection">
+    <div class="messages-container">
+        <h2 class="messages-title">Mensajes</h2>
+        <div id="messagesList" class="messages-list"></div>
+    </div>
+</div>
+
+<!-- CHAT INDIVIDUAL -->
+<div class="section hidden" id="chatSection">
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <button class="back-btn" onclick="backToMessages()">←</button>
+            <img id="chatUserPhoto">
+            <span id="chatUserName"></span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+    </div>
+
+</div>
+
+<!-- PERFIL -->
+<div class="section hidden" id="profileSection">
+
+    <div id="profileForm" class="profile-card">
+        <h2>Crear Perfil</h2>
+        <input type="text" id="myName" placeholder="Nombre">
+        <input type="number" id="myAge" placeholder="Edad">
+        <input type="text" id="myPhoto" placeholder="URL Foto">
+        <button onclick="createProfile()">Crear Cuenta</button>
+    </div>
+
+    <div id="profileView" class="profile-card user-view hidden">
+        <img id="userPhoto">
+        <h2 id="userName"></h2>
+        <p id="userAge"></p>
+        <button onclick="deleteAccount()" style="background:red;color:white;">
+        Eliminar Cuenta
+        </button>
+    </div>
+
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="bottom-nav">
+    <div class="nav-item" onclick="showView('main')">
+        <div class="nav-icon">🔥</div>
+        Emparejas
+    </div>
+    <div class="nav-item" onclick="showView('messages')">
+        <div class="nav-icon">💬</div>
+        Mensajes
+    </div>
+    <div class="nav-item" onclick="showView('profile')">
+        <div class="nav-icon">👤</div>
+        Perfil
+    </div>
+</div>
+
+
+<script>
+function deleteAccount(){
+
+    const user = getCurrentUserName();
+
+    if(user){
+        const keysToDelete = [];
+
+        for(let i = 0; i < localStorage.length; i++){
+            const key = localStorage.key(i);
+
+            if(key.startsWith("story_" + user + "_")){
+                keysToDelete.push(key);
+            }
+        }
+
+        keysToDelete.forEach(key => localStorage.removeItem(key));
+    }
+
+    localStorage.removeItem("userAccount");
+    localStorage.removeItem("savedMatches");
+    localStorage.removeItem("savedMessages");
+
+    userCreated = false;
+    matches = [];
+    messages = [];
+
+    updateMatchesUI();
+    updateMessagesUI();
+
+    profileForm.classList.remove("hidden");
+    profileView.classList.add("hidden");
+
+    showForceModal("Cuenta eliminada correctamente");
+}
+
+function loadAppData(){
+
+    // 🔹 Cargar usuario
+    const savedUser = localStorage.getItem("userAccount");
+    if(savedUser){
+        const parsedUser = JSON.parse(savedUser);
+        userCreated = true;
+
+        userPhoto.src = parsedUser.photo;
+        userName.innerText = parsedUser.name;
+        userAge.innerText = parsedUser.age + " años";
+
+        profileForm.classList.add("hidden");
+        profileView.classList.remove("hidden");
+    }
+
+    // 🔹 Cargar matches
+    const savedMatches = localStorage.getItem("savedMatches");
+    if(savedMatches){
+        matches = JSON.parse(savedMatches);
+        updateMatchesUI();
+    }
+
+    // 🔹 Cargar mensajes
+    const savedMessages = localStorage.getItem("savedMessages");
+    if(savedMessages){
+        messages = JSON.parse(savedMessages);
+        updateMessagesUI();
+    }
+}
+
+function showForceModal(message){
+    document.getElementById("forceMessage").innerText = message;
+    document.getElementById("forceModal").classList.remove("hidden");
+}
+
+function hideForceModal(){
+    document.getElementById("forceModal").classList.add("hidden");
+}
+
+function goToProfile(){
+    hideForceModal();
+    showView("profile");
+}
+
+/* =========================
+   SISTEMA DE PERFILES MEJORADO
+========================= */
+
+// 🔹 20 IMÁGENES ORIGINALES (CAMBIA POR LAS TUYAS)
+const basePhotos = [
+"Img/areva.jpg", "Img/sandra.jpeg", "Img/ale.jpg", "Img/clau.webp", "Img/amlo.jpg",
+"Img/mile.webp", "Img/trum.jpg", "Img/buke.jpg", "Img/madu.jpg", "Img/samu.jpg",
+"Img/molina.webp", "Img/oba.jpg", "Img/puti.webp", "Img/xi.jpg", "Img/kim.jpg",
+"Img/adrian.jpg", "Img/juan.jpg", "Img/isa.webp", "Img/didi.jpg", "Img/eps.jpg"
+];
+
+// 🔹 20 NOMBRES ORIGINALES
+const originalNames = [
+"Bernardo Arevalo ","Sandra Torres","giammattei","claudia sheinbaum","AMLO",
+"Javier Milei","Donald Trump","Nayib Bukele","Maduro","samuel",
+"Otto Pérez Molina","Barack Obama","Putin","xi jinping","Kim Jong-un",
+"Adrian","Juan fase 1","Reyna Isabela II","P Diddy","Jeffrey Epstein"
+];
+
+// 🔹 20 EDADES ORIGINALES
+const originalAges = [
+21,23,22,24,20,
+19,25,26,18,27,
+22,23,21,24,20,
+19,26,22,23,25
+];
+
+// 🔹 NOMBRES NUEVOS PARA GENERACIÓN ALEATORIA
+const randomNames = [
+"Emma","Olivia","Ava","Mia","Charlotte",
+"Amelia","Harper","Evelyn","Abigail","Emily",
+"Elizabeth","Sofia","Avery","Ella","Scarlett",
+"Grace","Chloe","Luna","Aria","Nora"
+];
+
+// 🔹 CREAR LOS 20 PERFILES ORIGINALES AUTOMÁTICAMENTE
+let originalProfiles = [];
+
+for(let i = 0; i < 20; i++){
+    originalProfiles.push({
+        name: originalNames[i],
+        age: originalAges[i],
+        photo: basePhotos[i]
+    });
+}
+
+
+/* =========================
+   SISTEMA ORIGINAL RANDOM SIN REPETICIÓN
+========================= */
+
+// Copiamos el array original
+let shuffledOriginals = [...originalProfiles];
+
+// Función para mezclar (Fisher-Yates shuffle)
+function shuffleArray(array){
+    for(let i = array.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Mezclamos una vez al inicio
+shuffleArray(shuffledOriginals);
+
+let originalIndex = 0;
+
+let matches=[];
+let messages=[];
+let userCreated=false;
+
+function generateRandomProfile(){
+
+    const randomPhoto = basePhotos[Math.floor(Math.random()*basePhotos.length)];
+    const randomName = randomNames[Math.floor(Math.random()*randomNames.length)];
+    const randomAge = Math.floor(Math.random()*10) + 18;
+
+    return {
+        name: randomName,
+        age: randomAge,
+        photo: randomPhoto
+    };
+}
+
+/* =========================
+   7 PERSONAJES VIP (5% CADA UNO)
+========================= */
+
+const specialProfiles = [
+    { name:"MADURO CAPUTURADO VIP", age:22, photo:"Img/muduroF.webp" },
+    { name:"✨ PEPEPINO", age:24, photo:"Img/pepepino.png" },
+    { name:"👑 ALBERTANO CONEJANO", age:23, photo:"Img/samuF.jpg" },
+    { name:"💎 robloxiano sexy", age:26, photo:"Img/roblo.jpg" },
+    { name:"🌟 LESBIANA LEÑADORA", age:21, photo:"Img/les.jpeg" },
+    { name:"⚡ DON POLLO TE VA A COMER", age:25, photo:"Img/pollo.jpg" },
+    { name:"🖤 AIMP3", age:27, photo:"Img/mp.jpg" }
+];
+
+/* =========================
+   3 SUPER VIP (1% TOTAL)
+========================= */
+
+const superVipProfiles = [
+    { name:"👑 DIOSA SUPREMA MIKU ", age:18, photo:"Img/mik.webp" },
+    { name:"👑 GigaChad ", age:22, photo:"Img/Giga.webp" },
+    { name:"👑 PALUMA YEA", age:23, photo:"Img/paluma.jpg" }
+];
+
+
+let currentIsSpecial = false;
+
+
+
+function getNextProfile(){
+
+    currentIsSpecial = false;
+    currentIsSuperVip = false;
+
+    // 🔥 FASE 1: Mostrar los 20 originales primero
+    if(originalIndex < shuffledOriginals.length){
+        return shuffledOriginals[originalIndex++];
+    }
+
+    // 🔥 FASE 2: Activar probabilidades
+    let random = Math.random() * 100;
+
+    // 👑 1% SUPER VIP
+    if(random <= 1){
+        currentIsSuperVip = true;
+        return superVipProfiles[
+            Math.floor(Math.random() * superVipProfiles.length)
+        ];
+    }
+
+    // 💎 5% VIP (1% ya usado arriba → 1–6 = 5%)
+    if(random <= 6){
+        currentIsSpecial = true;
+        return specialProfiles[
+            Math.floor(Math.random() * specialProfiles.length)
+        ];
+    }
+
+    // 👤 94% normales
+    return generateRandomProfile();
+}
+
+let currentIsSuperVip = false;
+
+function showProfile(p){
+
+    const card = document.getElementById("card");
+
+    card.classList.remove("special-border");
+    card.classList.remove("super-border");
+
+    // Eliminar label anterior si existe
+    const oldLabel = document.querySelector(".legend-label");
+    if(oldLabel) oldLabel.remove();
+
+    if(currentIsSuperVip){
+
+        card.classList.add("super-border");
+
+        const label = document.createElement("div");
+        label.className = "legend-label";
+        label.innerText = "👑 LEGENDARIO";
+        card.appendChild(label);
+
+    } else if(currentIsSpecial){
+
+        card.classList.add("special-border");
+    }
+
+    document.getElementById("profileImage").src = p.photo;
+    document.getElementById("profileName").innerText = p.name;
+    document.getElementById("profileAge").innerText = p.age + " años";
+}
+
+
+
+function handleAction(type){
+
+    if(!localStorage.getItem("userAccount")){
+    showForceModal("Debes crear una cuenta antes de interactuar");
+    return;
+}
+
+    const card = document.getElementById("card");
+    const currentProfile = {
+    name: document.getElementById("profileName").innerText,
+    age: document.getElementById("profileAge").innerText,
+    photo: document.getElementById("profileImage").src
+};
+
+    let probability = 0;
+
+    if(type === "like"){
+        card.classList.add("match-border");
+        setTimeout(()=>card.classList.remove("match-border"),500);
+
+        // 🔥 Si es especial → 28%
+        probability = currentIsSpecial ? 0.28 : 0.3;
+    }
+
+    if(type === "super"){
+        card.classList.add("super-border");
+        animateHearts();
+        setTimeout(()=>card.classList.remove("super-border"),500);
+
+        // 🔥 Si es especial → 49%
+        probability = currentIsSpecial ? 0.49 : 0.5;
+    }
+
+    processMatch(currentProfile, probability);
+
+    // Mostrar siguiente perfil
+    const next = getNextProfile();
+    showProfile(next);
+}
+
+
+function processMatch(profile, prob){
+
+    // 🔥 Crear ID ÚNICO aquí
+    profile.id = crypto.randomUUID();
+
+    profile.type = currentIsSuperVip ? "supervip" :
+                   currentIsSpecial ? "vip" : "normal";
+
+    matches.push(profile);
+
+    localStorage.setItem("savedMatches", JSON.stringify(matches));
+    updateMatchesUI();
+
+    if(!userCreated){
+        showForceModal("Debes crear una cuenta para poder recibir mensajes");
+        return;
+    }
+
+    if(Math.random() < prob){
+        messages.push(profile);
+        localStorage.setItem("savedMessages", JSON.stringify(messages));
+        updateMessagesUI();
+    }
+}
+
+function updateMatchesUI(){
+    document.getElementById("matchesList").innerHTML=
+        matches.map(p=>`<p>${p.name}</p>`).join("");
+}
+
+function updateMessagesUI(){
+
+    const list = document.getElementById("messagesList");
+
+    list.innerHTML = messages.map((p,index) => {
+
+        let borderClass = "";
+
+        if(p.type === "vip") borderClass = "vip-chat";
+        if(p.type === "supervip") borderClass = "supervip-chat";
+
+        return `
+            <div class="message-item ${borderClass}" onclick="openChat(${index})">
+                <img src="${p.photo}">
+                <div class="message-name">${p.name}</div>
+            </div>
+        `;
+    }).join("");
+}
+
+function animateHearts(){
+    for(let i=0;i<8;i++){
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerText="❤️";
+        heart.style.left=Math.random()*80+"%";
+        heart.style.bottom="100px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+function showView(view){
+
+    if(view==="messages" && !localStorage.getItem("userAccount")){
+    showForceModal("Necesitas crear una cuenta antes de entrar a la aplicación");
+    return;
+}
+
+    document.getElementById("mainArea").classList.add("hidden");
+    document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+
+    if(view==="main") document.getElementById("mainArea").classList.remove("hidden");
+    if(view==="messages") document.getElementById("messagesSection").classList.remove("hidden");
+    if(view==="profile") document.getElementById("profileSection").classList.remove("hidden");
+}
+
+function createProfile(){
+
+    const name=myName.value;
+    const age=myAge.value;
+    const photo=myPhoto.value;
+
+    if(!name||!age||!photo){
+        showForceModal("Completa todos los campos");
+        return;
+    }
+
+    userCreated=true;
+
+    const userData = {
+        name:name,
+        age:age,
+        photo:photo
+    };
+
+    localStorage.setItem("userAccount", JSON.stringify(userData));
+
+    userPhoto.src=photo;
+    userName.innerText=name;
+    userAge.innerText=age+" años";
+
+    profileForm.classList.add("hidden");
+    profileView.classList.remove("hidden");
+
+    hideForceModal();
+}
+
+loadAppData();
+showProfile(getNextProfile());
+function openChat(index){
+
+    const person = messages[index];
+
+    document.getElementById("chatUserPhoto").src = person.photo;
+    document.getElementById("chatUserName").innerText = person.name;
+
+    document.getElementById("messagesSection").classList.add("hidden");
+    document.getElementById("chatSection").classList.remove("hidden");
+
+    document.getElementById("chatMessages").innerHTML = "";
+
+    if(person.photo.includes("juan.jpg")){
+        startStory(juanStory, person.id);
+    }
+    else if(person.photo.includes("areva.jpg")){
+        startStory(arevaStory, person.id);
+    }
+    else if(person.photo.includes("sandra.jpeg")){
+    startStory(sandraStory, person.id);
+    }
+
+    else if(person.photo.includes("ale.jpg")){
+    startStory(aleStory, person.id);
+    }
+
+    else if(person.photo.includes("clau.webp")){
+    startStory(aleStory, person.id);
+    }
+
+}
+
+function backToMessages(){
+    document.getElementById("chatSection").classList.add("hidden");
+    document.getElementById("messagesSection").classList.remove("hidden");
+}
+
+function getCurrentUserName(){
+    const user = localStorage.getItem("userAccount");
+    if(!user) return null;
+    return JSON.parse(user).name;
+}
+
+
+
+
+// HISTORIAS MOTORES AQUI PA ABAJO///
+
+function processMatch(profile, prob){
+
+    // 🔥 Generar ID único si no existe
+    if(!profile.id){
+        profile.id = Date.now() + "_" + Math.floor(Math.random()*10000);
+    }
+
+    profile.type = currentIsSuperVip ? "supervip" :
+                   currentIsSpecial ? "vip" : "normal";
+
+    if(!matches.some(m => m.id === profile.id)){
+        matches.push(profile);
+    }
+
+    localStorage.setItem("savedMatches", JSON.stringify(matches));
+
+    updateMatchesUI();
+
+    if(!userCreated){
+        showForceModal("Debes crear una cuenta para poder recibir mensajes");
+        return;
+    }
+
+    if(Math.random() < prob){
+
+        if(!messages.some(m => m.id === profile.id)){
+            messages.push(profile);
+        }
+
+        localStorage.setItem("savedMessages", JSON.stringify(messages));
+
+        updateMessagesUI();
+    }
+    if(!profile.id){
+    profile.id = Date.now() + "_" + Math.floor(Math.random()*10000);
+}
+}
+
+
+
+
+</script>
+
+</body>
+</html>
